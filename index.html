@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071321">
+<meta name="description" content="Live forex session clock with Zimbabwe time, broker time, session timeline and XAUUSD trading windows.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>MEGABYTE Trading Clock</title>
+<style>
+:root{--bg:#06111e;--panel:#0c1c2d;--panel2:#10243a;--line:#233c54;--gold:#f6bd43;--muted:#9eb0c4;--white:#f3f7fb;--cyan:#23c5ef;--green:#55df72;--orange:#ffad28;--purple:#bd55f4;--red:#ff6474}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#17344c 0,transparent 40%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.app{max-width:1120px;margin:auto;padding:18px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#ffdb70,#bd790e);display:grid;place-items:center;color:#101a25;font-weight:1000;font-size:21px;box-shadow:0 0 24px #d9962850}.brand h1{font-size:clamp(18px,3vw,27px);margin:0;letter-spacing:.05em}.brand p{margin:3px 0 0;color:var(--muted);font-size:11px;letter-spacing:.12em}.live{border:1px solid #246a4b;background:#0d3027;color:#7cf0ae;padding:7px 11px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.08em}.live:before{content:"";display:inline-block;width:7px;height:7px;background:#4ce28a;border-radius:50%;margin-right:7px;box-shadow:0 0 10px #4ce28a}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:20px}.card{background:linear-gradient(145deg,#10243a,#091827);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 12px 32px #0003}.clock-label,.eyebrow{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.bigtime{font-size:clamp(35px,7vw,58px);font-weight:850;letter-spacing:-.04em;margin:7px 0 2px;font-variant-numeric:tabular-nums}.date{color:var(--muted);font-size:13px}.clockgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.smallclock{background:#071522;border:1px solid #20374d;border-radius:13px;padding:13px}.smallclock .time{font-size:clamp(21px,4vw,30px);font-weight:800;font-variant-numeric:tabular-nums;margin:7px 0 2px}.smallclock small{color:var(--muted)}.brokerline{display:flex;align-items:center;gap:7px;margin-top:8px}.brokerline input{width:66px;background:#06111e;border:1px solid #34516b;color:white;border-radius:8px;padding:7px}.brokerline button,.btn{background:#f3b83f;color:#101820;border:0;border-radius:9px;padding:9px 12px;font-weight:850;cursor:pointer}.section{margin-top:19px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:10px}.sectionhead h2{font-size:16px;margin:0}.hint{font-size:11px;color:var(--muted)}
+.sessions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.session{border:1px solid var(--line);border-radius:13px;background:#0a1928;padding:12px;position:relative;overflow:hidden}.session:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}.sessiontop{display:flex;align-items:center;justify-content:space-between;gap:5px}.session b{font-size:13px}.status{font-size:9px;font-weight:900;letter-spacing:.08em;border-radius:20px;padding:4px 7px;background:#1b2b3c;color:#aab8c7}.status.open{background:#123b2c;color:#70edaa}.session .local{font-size:11px;color:var(--muted);margin-top:8px}.session .ztime{font-size:15px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}.session .count{font-size:10px;color:var(--gold);margin-top:6px}
+.timelinewrap{overflow-x:auto;padding-bottom:5px}.timeline{min-width:680px;background:#071522;border:1px solid #20374d;border-radius:14px;padding:14px 12px 12px}.hours{display:grid;grid-template-columns:repeat(13,1fr);color:#b6c6d6;font-size:10px;margin-bottom:9px}.hours span{text-align:left}.trackrow{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:8px;margin:11px 0}.trackname{font-size:11px;color:#dce7f1;font-weight:750}.track{height:23px;position:relative;background:repeating-linear-gradient(90deg,#13283b 0,#13283b calc(8.333% - 1px),#29435b calc(8.333% - 1px),#29435b 8.333%);border-radius:6px;overflow:hidden}.bar{height:100%;position:absolute;border-radius:5px;opacity:.95}.nowline{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 9px #fff;z-index:5}.nowline:before{content:"NOW";position:absolute;top:-17px;left:-13px;font-size:8px;color:white;font-weight:900}.overlap{height:22px;border:1px dashed var(--gold);background:repeating-linear-gradient(135deg,#8e641b44 0,#8e641b44 5px,transparent 5px,transparent 10px);border-radius:5px;position:relative}
+.windows{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.window{border:1px solid #6c552a;background:linear-gradient(145deg,#1d2630,#0b1724);border-radius:13px;padding:13px}.window .tag{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:.08em}.window b{display:block;font-size:17px;margin:5px 0}.window p{font-size:11px;color:var(--muted);margin:0;line-height:1.4}.window.active{border-color:#f5c14e;box-shadow:0 0 0 1px #f5c14e55,0 0 20px #f5c14e1a}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}.toolrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #21384d;padding:11px 0;font-size:12px}.toolrow:first-of-type{border-top:0}.toolrow span{color:var(--muted)}select,input{background:#071522;color:white;border:1px solid #34516b;border-radius:8px;padding:8px}.note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:12px}.alert{display:flex;align-items:center;justify-content:space-between;gap:10px}.switch{accent-color:#eeb63e;width:18px;height:18px}
+footer{text-align:center;color:#60758a;font-size:10px;margin-top:24px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.sessions{grid-template-columns:1fr 1fr}.windows{grid-template-columns:1fr 1fr}.tools{grid-template-columns:1fr}.app{padding:14px 11px 30px}}
+@media(max-width:390px){.sessions,.windows{grid-template-columns:1fr}.clockgrid{grid-template-columns:1fr 1fr}.smallclock{padding:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">MB</div><div><h1>MEGABYTE TRADING CLOCK</h1><p>FOREX SESSION INTELLIGENCE · XAUUSD</p></div></div><div class="live">LIVE MARKET CLOCK</div></header>
+<section class="hero">
+ <div class="card"><div class="clock-label">Zimbabwe local time · CAT (UTC+2)</div><div class="bigtime" id="zimTime">--:--:--</div><div class="date" id="zimDate">Loading date…</div><div class="note">Zimbabwe does not observe daylight saving time. Session conversions update automatically for London, New York and Sydney clock changes.</div></div>
+ <div class="card"><div class="clockgrid">
+  <div class="smallclock"><div class="clock-label">Broker / server time</div><div class="time" id="brokerTime">--:--:--</div><small id="brokerDate">UTC offset</small></div>
+  <div class="smallclock"><div class="clock-label">UTC reference</div><div class="time" id="utcTime">--:--:--</div><small>Coordinated Universal Time</small></div>
+ </div><div class="brokerline"><label for="offset" class="hint">Broker UTC offset</label><select id="offset"><option value="0">UTC +0</option><option value="1">UTC +1</option><option value="2" selected>UTC +2</option><option value="3">UTC +3</option><option value="4">UTC +4</option><option value="-1">UTC -1</option><option value="-2">UTC -2</option><option value="-3">UTC -3</option><option value="-4">UTC -4</option><option value="-5">UTC -5</option><option value="-6">UTC -6</option></select><button id="saveOffset">Apply</button></div></div>
+</section>
+<section class="section"><div class="sectionhead"><h2>Global market sessions</h2><span class="hint">Times converted to Zimbabwe time</span></div><div class="sessions" id="sessions"></div></section>
+<section class="section"><div class="sectionhead"><h2>24-hour session timeline</h2><span class="hint">CAT · Live marker</span></div><div class="timelinewrap"><div class="timeline" id="timeline"></div></div></section>
+<section class="section"><div class="sectionhead"><h2>XAUUSD high-activity windows</h2><span class="hint">Reference windows · CAT</span></div><div class="windows" id="windows">
+ <div class="window" data-start="10" data-end="12"><div class="tag">LONDON OPEN</div><b>10:00 – 12:00</b><p>Potential liquidity expansion, stop runs and breakouts.</p></div>
+ <div class="window" data-start="15" data-end="19"><div class="tag">LONDON–NEW YORK OVERLAP</div><b>15:00 – 19:00</b><p>Typically the strongest combined liquidity window.</p></div>
+ <div class="window" data-start="15" data-end="17"><div class="tag">NEW YORK OPEN</div><b>15:00 – 17:00</b><p>Watch momentum, news volatility and opening flows.</p></div>
+ <div class="window" data-start="19" data-end="22"><div class="tag">NEW YORK AFTERNOON</div><b>19:00 – 22:00</b><p>Continuation, retracement or reversal conditions.</p></div>
+</div><div class="note">These are planning windows, not guaranteed entry signals. Confirm price action, spreads, economic news and your own risk rules before trading.</div></section>
+<section class="section tools">
+ <div class="card"><div class="sectionhead"><h2>Session countdown</h2><span class="hint">Next session event</span></div><div class="bigtime" id="nextCountdown" style="font-size:30px">--:--:--</div><div class="date" id="nextEvent">Calculating…</div></div>
+ <div class="card"><div class="sectionhead"><h2>Alerts & app settings</h2></div><div class="toolrow alert"><div><b>Session start bell</b><br><span>Ring when Sydney, Tokyo, London and New York open</span></div><input class="switch" type="checkbox" id="alerts"></div><div class="toolrow alert"><div><b>Session end bell</b><br><span>Ring when each trading session closes</span></div><input class="switch" type="checkbox" id="endAlerts"></div><div class="toolrow alert"><div><b>XAUUSD window reminders</b><br><span>Alert when each selected gold window begins</span></div><input class="switch" type="checkbox" id="goldAlerts"></div><div class="toolrow alert"><div><b>Audible ringing</b><br><span>Play a short bell for session start and end</span></div><input class="switch" type="checkbox" id="soundAlerts" checked></div><button class="btn" id="notify">Enable notifications & sound</button><p class="note" id="notifyStatus">Choose the session start/end bells, then enable notifications and sound. The app must be running for its in-app sound scheduler to trigger. Android may restrict alerts when the app is fully closed.</p><div id="reminderFeed" class="note" aria-live="polite">No reminders triggered yet.</div></div>
+</section>
+<footer>MEGABYTE TRADING CLOCK · Zimbabwe CAT · Session hours use standard local market-session conventions.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const ZIM='Africa/Harare';
+const sessions=[
+ {name:'Sydney',zone:'Australia/Sydney',open:8,close:17,color:'#23c5ef'},
+ {name:'Tokyo',zone:'Asia/Tokyo',open:9,close:18,color:'#55df72'},
+ {name:'London',zone:'Europe/London',open:8,close:17,color:'#ffad28'},
+ {name:'New York',zone:'America/New_York',open:8,close:17,color:'#bd55f4'}
+];
+const fmt=(d,tz,opts={})=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,...opts}).format(d);
+function parts(d,tz){let p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(d).map(x=>[x.type,x.value]));return p}
+function offsetNow(d,tz){let p=parts(d,tz);let asUTC=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second);return (asUTC-d.getTime())/60000}
+function sessionBounds(s,now){let p=parts(now,s.zone);let y=+p.year,m=+p.month-1,day=+p.day;let localNow=new Date(Date.UTC(y,m,day,+p.hour,+p.minute,+p.second));let mins=+p.hour*60 + +p.minute;let isOpen=mins>=s.open*60&&mins<s.close*60;
+ function toInstant(h){let target=Date.UTC(y,m,day,h);let guess=target-offsetNow(new Date(target),s.zone)*60000;return new Date(guess)}
+ return {open:toInstant(s.open),close:toInstant(s.close),isOpen,local:p};}
+function zparts(d){return parts(d,ZIM)}
+function zmins(d){let p=zparts(d);return +p.hour*60 + +p.minute}
+function timeAtZim(mins){let m=((mins%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function fmtZ(d){return fmt(d,ZIM,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})}
+function countdown(ms){let sec=Math.max(0,Math.floor(ms/1000));let h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':')}
+function render(now){
+ $('zimTime').textContent=fmt(now,ZIM,{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+ $('zimDate').textContent=fmt(now,ZIM,{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+ $('utcTime').textContent=fmt(now,'UTC',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+ let off=Number(localStorage.getItem('mb-offset')??2);$('offset').value=String(off);
+ let broker=new Date(now.getTime()+off*3600000-offsetNow(now,'UTC')*60000);
+ $('brokerTime').textContent=fmt(broker,'UTC',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+ $('brokerDate').textContent='Configured UTC '+(off>=0?'+':'')+off;
+ let cards='',events=[];
+ sessions.forEach(s=>{let b=sessionBounds(s,now);let next=b.isOpen?b.close:b.open;let action=b.isOpen?'Closes in ':'Opens in ';cards+=`<div class="session" style="--c:${s.color}"><div class="sessiontop"><b>${s.name}</b><span class="status ${b.isOpen?'open':''}">${b.isOpen?'OPEN':'CLOSED'}</span></div><div class="local">Zimbabwe session hours</div><div class="ztime">${fmtZ(b.open)} – ${fmtZ(b.close)}</div><div class="count">${action}${countdown(next-now)}</div></div>`;events.push({name:s.name,at:next,action:b.isOpen?'closes':'opens'});});
+ $('sessions').innerHTML=cards;
+ let mins=zmins(now), pct=mins/1440*100;
+ let labels='';for(let i=0;i<=12;i++)labels+=`<span>${String(i*2).padStart(2,'0')}:00</span>`;
+ let rows=sessions.map(s=>{let b=sessionBounds(s,now);let start=zmins(b.open),end=zmins(b.close);let width=(end-start+1440)%1440;let left=start/1440*100;let w=width/1440*100;return `<div class="trackrow"><div class="trackname">${s.name}</div><div class="track"><div class="bar" style="left:${left}%;width:${w}%;background:${s.color}"></div><div class="nowline" style="left:${pct}%"></div></div></div>`}).join('');
+ let london=sessions[2],ny=sessions[3],lb=sessionBounds(london,now),nb=sessionBounds(ny,now);let ovStart=Math.max(zmins(lb.open),zmins(nb.open)),ovEnd=Math.min(zmins(lb.close),zmins(nb.close));let overlap=ovEnd>ovStart?`<div class="trackrow"><div class="trackname">Overlap</div><div class="overlap" style="margin-left:${ovStart/1440*100}%;width:${(ovEnd-ovStart)/1440*100}%"></div></div>`:'';
+ $('timeline').innerHTML=`<div class="hours">${labels}</div>${rows}${overlap}<div style="font-size:10px;color:#9eb0c4;margin-top:10px">Current Zimbabwe time: ${fmtZ(now)} · Vertical white line marks NOW</div>`;
+ document.querySelectorAll('.window').forEach(w=>{let st=+w.dataset.start,en=+w.dataset.end;w.classList.toggle('active',mins>=st*60&&mins<en*60)});
+ events.sort((a,b)=>a.at-b.at);let e=events[0];$('nextCountdown').textContent=countdown(e.at-now);$('nextEvent').textContent=`${e.name} session ${e.action} · ${fmtZ(e.at)} CAT`;
+}
+$('saveOffset').onclick=()=>{localStorage.setItem('mb-offset',$('offset').value);render(new Date())};
+let audioContext=null;
+function ringBell(){
+ if(localStorage.getItem('mb-sound-alerts')==='0')return;
+ try{
+  if(!audioContext)audioContext=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioContext.state==='suspended')audioContext.resume();
+  const now=audioContext.currentTime;
+  [0,0.28,0.56].forEach((delay,i)=>{
+   const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+   osc.type='sine';osc.frequency.value=[880,1046,880][i];
+   gain.gain.setValueAtTime(0.0001,now+delay);
+   gain.gain.exponentialRampToValueAtTime(0.22,now+delay+0.025);
+   gain.gain.exponentialRampToValueAtTime(0.0001,now+delay+0.22);
+   osc.connect(gain);gain.connect(audioContext.destination);
+   osc.start(now+delay);osc.stop(now+delay+0.24);
+  });
+ }catch(e){}
+}
+$('notify').onclick=async()=>{
+ if('Notification'in window){
+  const p=await Notification.requestPermission();
+  $('notifyStatus').textContent=p==='granted'?'Notifications enabled. Session start/end bells are configured. Keep the app running for reliable sound alerts.':'Notification permission was not granted. Audible reminders can still work while the app is open.';
+ }else{$('notifyStatus').textContent='Browser notifications are unavailable. Audible reminders can still work while the app is open.';}
+ try{audioContext=new (window.AudioContext||window.webkitAudioContext)();await audioContext.resume();ringBell();}catch(e){}
+};
+$('alerts').onchange=e=>localStorage.setItem('mb-alerts',e.target.checked?'1':'0');
+$('endAlerts').onchange=e=>localStorage.setItem('mb-end-alerts',e.target.checked?'1':'0');
+$('goldAlerts').onchange=e=>localStorage.setItem('mb-gold-alerts',e.target.checked?'1':'0');
+$('soundAlerts').onchange=e=>localStorage.setItem('mb-sound-alerts',e.target.checked?'1':'0');
+$('alerts').checked=localStorage.getItem('mb-alerts')==='1';
+$('endAlerts').checked=localStorage.getItem('mb-end-alerts')==='1';
+$('goldAlerts').checked=localStorage.getItem('mb-gold-alerts')==='1';
+$('soundAlerts').checked=localStorage.getItem('mb-sound-alerts')!=='0';
+const sentReminders=new Set();
+function sendReminder(key,title,body){
+ if(sentReminders.has(key))return;
+ sentReminders.add(key);
+ $('reminderFeed').textContent=`Reminder: ${title} — ${body}`;
+ ringBell();
+ if('Notification'in window&&Notification.permission==='granted')new Notification(title,{body,icon:'./icon.svg'});
+}
+function checkReminders(now){
+ sessions.forEach(s=>{
+  const b=sessionBounds(s,now);
+  const boundaries=[
+   {at:b.open,kind:'start',enabled:localStorage.getItem('mb-alerts')==='1',label:'opens'},
+   {at:b.close,kind:'end',enabled:localStorage.getItem('mb-end-alerts')==='1',label:'closes'}
+  ];
+  boundaries.forEach(x=>{
+   const delta=x.at-now;
+   if(x.enabled&&delta>=0&&delta<1100){
+    const key=`session-${s.name}-${x.kind}-${x.at.toISOString()}`;
+    sendReminder(key,`${s.name} session ${x.label}`,`${s.name} ${x.label} now · ${fmtZ(x.at)} Zimbabwe time`);
+   }
+  });
+ });
+ if(localStorage.getItem('mb-gold-alerts')==='1'){
+  const p=zparts(now), today=`${p.year}-${p.month}-${p.day}`;
+  [{a:600,n:'London Open'},{a:900,n:'London–New York overlap'},{a:1140,n:'New York afternoon'}].forEach(w=>{
+   const target=new Date(Date.UTC(+p.year,+p.month-1,+p.day,Math.floor(w.a/60),w.a%60));
+   const delta=target-now;
+   if(delta>=0&&delta<1100){
+    const key=`gold-${today}-${w.a}`;
+    sendReminder(key,`XAUUSD window begins: ${w.n}`,`Your ${w.n} window begins now · ${timeAtZim(w.a)} CAT`);
+   }
+  });
+ }
+}
+setInterval(()=>{let n=new Date();render(n);checkReminders(n);},1000);
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render(new Date());
+</script>
+</body></html>

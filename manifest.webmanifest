@@ -1,0 +1,17 @@
+{
+  "name": "MEGABYTE Trading Clock",
+  "short_name": "Trading Clock",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#06111e",
+  "theme_color": "#071321",
+  "description": "Live forex session clock with Zimbabwe time and XAUUSD windows.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
